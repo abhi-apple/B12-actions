@@ -1,0 +1,34 @@
+name: b12-submission
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Your full name"
+        required: true
+        type: string
+        default: "Abhinay Reddy"
+      email:
+        description: "Your email"
+        required: true
+        type: string
+        default: "abhinayreddy0112@gmail.com"
+      resume_link:
+        description: "Public link to your resume/LinkedIn"
+        required: true
+        type: string
+        default: "https://drive.google.com/file/d/1b00nafXqaMq1UPz94tZjStwPzxatOHpn/view"
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      INPUT_NAME: ${{ github.event.inputs.name }}
+      INPUT_EMAIL: ${{ github.event.inputs.email }}
+      INPUT_RESUME_LINK: ${{ github.event.inputs.resume_link }}
+      B12_SIGNING_SECRET: ${{ secrets.B12_SIGNING_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run submitter
+        run: |
+          python3 submit.py
